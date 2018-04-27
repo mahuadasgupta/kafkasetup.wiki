@@ -2,7 +2,8 @@
 Use Cases : 
 
 1)  publish message  to kafka topic and subsdcribe the same message from the topic 
-2)  read message from a kafka filestream and let 
+2)  read message from a kafka filestream and  populate kafka topic
+3) read from a kafka topic and update a table
 <pre>
 * yum install  community-mysql*
 

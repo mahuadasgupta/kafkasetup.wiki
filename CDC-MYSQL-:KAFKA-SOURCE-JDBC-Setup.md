@@ -1,5 +1,5 @@
 #  Use Case:
-**Here ,the need of the hour is to  do a POC arousn CDC concept. change data capture is a concept in which if a new  record is inserted in a table  then its taken as change in source . lets elaborate the samae by below step.**
+**Here ,the need of the hour is to  do a POC around CDC concept. change data capture is a concept in which if a new  record is inserted in a table  then its taken as change in source . lets elaborate the same by below step.**
 <pre>
 1)  Connect to a rdbms (mysql)
 2)  Connect to a tablespace/databas(pocTest)

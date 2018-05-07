@@ -1,5 +1,4 @@
- ### Setup a cleint-server communication model in which kafka  server and topic will be in  kafka server,
-###        kafka producser will will  publish  message from  a kafka client . on the same clinet the consumer will subscribe and update the mysql db.
+ ### Setup a client-server communication model in which kafka  server and topic will be in  kafka server,kafka producer will will  publish  message from  a kafka client . on the same clinet the consumer will subscribe and update the mysql db.
 <pre>
 kafka-server : ip-172-31-90-244 
 kafkaclient : ip-172-31-87-211

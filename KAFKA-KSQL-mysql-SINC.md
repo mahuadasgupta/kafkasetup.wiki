@@ -140,32 +140,4 @@ if it fails with magic byte error to prove  that its issue with deserializer rep
 {"VIEWTIME":{"long":1529035104463},"USERID":{"string":"User_7"},"PAGEID":{"string":"Page_76"}}
 
 
-2)./kafka-console-consumer  --bootstrap-server localhost:9092 --topic PAGEVIEWS_MASTER --from-beginning --property value.deserializer=io.confluent.kafka.serializers.KafkaAvroSerializer
-this shousl start consuming message. which proves that issue is with  kafka jdbc   connector.
-
-
-
-CREATE STREAM pageviews_original1 (viewtime bigint, userid varchar, pageid varchar) WITH (kafka_topic='pageviews', value_format='DELIMITED');
-
-CREATE TABLE users_original (registertime BIGINT, gender VARCHAR, regionid VARCHAR, userid VARCHAR) WITH (kafka_topic='users', value_format='JSON', key = 'userid');
-
-
-SELECT pageid FROM pageviews_original; 
-select userid from users_oriinal;
-
-In another terminal : 
-cd $CONFLUENT_HOME/bin 
-./ksql
-SELECT USERID FROM users_original ;
-
-In another terminal :
-
-./ksql
-CREATE STREAM pageviews_enriched AS SELECT users_original.userid AS userid, pageid, regionid, gender \
-FROM pageviews_original1 LEFT JOIN users_original ON pageviews_original1.userid = users_original.userid WITH (kafka_topic='pageviews', value_format='DELIMITED');
-SELECT * FROM pageviews_enriched;
- 
-CREATE STREAM pageviews_testkd WITH (kafka_topic='pageviews_testkd, value_format='avro') AS SELECT users_original.userid AS userid, pageid, regionid, gender \FROM pageviews_original LEFT JOIN users_original ON pageviews_original.userid = users_original.userid ;
-CREATE STREAM pageviews_enriched_new (value_format='avro') AS SELECT users_original.userid AS userid, pageid, regionid, gender FROM pageviews_original LEFT JOIN users_original ON pageviews_original.userid = users_original.userid;
 </pre>
-
